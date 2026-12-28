@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gregorialindustries.com/sitemap.xml
+Sitemap: https://hexontechnicalservices.com/sitemap.xml
