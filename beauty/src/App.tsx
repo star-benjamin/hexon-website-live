@@ -7,8 +7,6 @@ import About from './pages/about';
 import ContactUs from './pages/contactUs';
 import Teams from './pages/teams';
 import NotFound from './pages/notFound';
-import logo from "./assets/logo.jpg";
-import './App.css';
 import Footer from './components/footer';
 import Header from './components/header';
 import { HelmetProvider } from 'react-helmet-async'; 
@@ -26,32 +24,29 @@ function App() {
 
   useEffect(() => {
     const root = window.document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+    root.classList.toggle('dark', darkMode);
   }, [darkMode]);
 
-  const toggleTheme = () => setDarkMode((prev) => !prev);
+  // Only an explicit choice is saved; until then the site follows the device setting.
+  const toggleTheme = () => {
+    localStorage.setItem('theme', darkMode ? 'light' : 'dark');
+    setDarkMode(!darkMode);
+  };
 
   return (
     <HelmetProvider>
       <BrowserRouter>
         <ScrollToTop /> 
         
-        <div className='min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-500'>
+        <div className='min-h-screen flex flex-col bg-canvas text-ink'>
           
           <Header 
-            logo={logo} 
             darkMode={darkMode} 
             toggleTheme={toggleTheme}
           />
 
           
-          <main className='flex-grow pt-22'>
+          <main className='flex-grow'>
             <Routes>
               <Route path="/" element={<Home/>}/>
               <Route path="/services" element={<Services/>}/>

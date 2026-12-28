@@ -1,9 +1,14 @@
-import ContactForm from "../components/contactForm";
 import { Helmet } from 'react-helmet-async';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import ContactForm from '../components/contactForm';
+import { company, telHref } from '../components/data/company';
+import { ButtonLink, PageHeader } from '../components/ui';
 
-function ContactUs() {
-  return (
-    <>
+const row = 'flex gap-4 border-b border-line py-5';
+const icon = { size: 24, strokeWidth: 1.5, 'aria-hidden': true, className: 'shrink-0 text-accent' } as const;
+
+const ContactUs = () => (
+  <>
       <Helmet>
         <title>Contact Hexon Technical | Get a Professional Quote</title>
         <meta name="description" content="Get a technical quote for solar, security, and electrical services in Wakiso & Kampala." />
@@ -11,34 +16,44 @@ function ContactUs() {
         <meta name="keywords" content='Request Quote Solar, Electrical Repair Kampala, Security Audit Wakiso, Hexon Technical Phone Number, Nansana Office Location'/>
       </Helmet>
 
-      {/* Main Container: min-h-screen ensures the background covers the whole page */}
-      <div className="min-h-screen bg-white dark:bg-gray-900 pt-28 pb-12 px-4 transition-colors duration-500">
-        <div className="max-w-7xl mx-auto">
-          
-          <div className="text-center mb-10">
-            <h1 className="text-amber-500 text-4xl md:text-5xl font-black uppercase tracking-tighter">
-              Get In Touch
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mt-4 font-medium">
-              Consult with our engineering team regarding your project.
-            </p>
-          </div>
+    <PageHeader title="Talk to an engineer">
+      Tell us about your project. We typically respond within 24 hours.
+    </PageHeader>
 
-          <div className="flex flex-col items-center justify-center">
-            {/* The actual form component */}
-            <div className="w-full max-w-4xl ">
-              <ContactForm />
-            </div>
-            
-            <p className="mt-12 text-gray-500 dark:text-gray-500 text-sm italic">
-              * We typically respond to all technical inquiries within 24 hours.
-            </p>
+    <div className="container-page grid items-start gap-12 py-10 md:py-14 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+      <ContactForm />
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight">Reach us directly</h2>
+        <div className={row}>
+          <Phone {...icon} />
+          <div>
+            <h3 className="text-[15px] font-semibold">Call us</h3>
+            {company.phones.map((phone) => (
+              <a key={phone} href={telHref(phone)} className="block py-1 text-[15px] text-muted hover:text-ink hover:underline">{phone}</a>
+            ))}
           </div>
-          
         </div>
+        <div className={row}>
+          <Mail {...icon} />
+          <div>
+            <h3 className="text-[15px] font-semibold">Email</h3>
+            <a href={`mailto:${company.email}`} className="block py-1 text-[15px] break-all text-muted hover:text-ink hover:underline">{company.email}</a>
+          </div>
+        </div>
+        <div className={row}>
+          <MapPin {...icon} />
+          <div>
+            <h3 className="text-[15px] font-semibold">Office</h3>
+            <p className="py-1 text-[15px] text-muted">Nansana, Nkowe Mende, Uganda</p>
+          </div>
+        </div>
+        <div className="mt-6">
+          <ButtonLink to={company.whatsapp} variant="secondary">Chat on WhatsApp</ButtonLink>
+        </div>
+        <p className="mt-4 text-sm text-muted">Technical support is available 24/7.</p>
       </div>
-    </>
-  );
-}
+    </div>
+  </>
+);
 
 export default ContactUs;
