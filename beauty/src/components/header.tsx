@@ -42,7 +42,7 @@ const Header = ({ darkMode, toggleTheme }: HeaderProps) => {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-lg">
-      <div className="container-page flex h-17 items-center justify-between gap-4">
+      <div className="container-page flex h-19 items-center justify-between gap-4 lg:h-23">
         <Brand onClick={close} />
 
         <nav aria-label="Main" className="hidden h-full lg:flex">
